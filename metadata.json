@@ -1,0 +1,6 @@
+{
+  "name": "LocalDoc",
+  "description": "On-device question answering assistant over 40+ page documents using local open-source small language models under 4B parameters with verifiable page and passage citations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
