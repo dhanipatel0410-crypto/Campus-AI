@@ -59,7 +59,7 @@ export function buildExperimentConfig(change: ExperimentChangeKey): BenchmarkCon
   }
   return {
     id: 'optimized',
-    label: 'Optimized LocalDoc Pipeline',
+    label: 'Optimized Campus AI Pipeline',
     description: '780-char page-aware chunks + 120 overlap, title/phrase weighting, and calibrated abstention threshold.',
     chunkSizeChars: 780,
     overlapChars: 120,

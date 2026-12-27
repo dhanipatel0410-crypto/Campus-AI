@@ -67,10 +67,10 @@ export function Sidebar({
             aria-hidden="true"
             className="w-8 h-8 rounded-lg bg-[#0D9488] text-[#FFFFFF] flex items-center justify-center font-display font-bold text-[15px]"
           >
-            L
+            C
           </span>
           <span className="font-display text-[19px] font-semibold tracking-tight text-[#FFFFFF] whitespace-nowrap">
-            LocalDoc
+            Campus AI
           </span>
         </button>
 
@@ -156,10 +156,10 @@ export function Sidebar({
             aria-hidden="true"
             className="w-7 h-7 rounded-md bg-[#0D9488] text-[#FFFFFF] flex items-center justify-center font-display font-bold text-[14px]"
           >
-            L
+            C
           </span>
           <span className="font-display text-[17px] font-semibold whitespace-nowrap">
-            LocalDoc
+            Campus AI
           </span>
         </button>
 

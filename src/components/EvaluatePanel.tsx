@@ -115,7 +115,7 @@ export function EvaluatePanel({
     const url = URL.createObjectURL(blob);
     const a = window.document.createElement('a');
     a.href = url;
-    a.download = `localdoc_eval_25q_${changeKey}.csv`;
+    a.download = `campus_ai_eval_25q_${changeKey}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
