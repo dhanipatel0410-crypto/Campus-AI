@@ -115,10 +115,10 @@ export function DocumentViewer({
   return (
     <section
       aria-label="Document reader"
-      className="flex flex-col h-full min-h-0 overflow-hidden bg-[#EFEFEA]"
+      className="flex flex-col h-full min-h-0 overflow-hidden bg-[#EEF2F6]"
     >
       {/* Reader toolbar */}
-      <div className="shrink-0 h-12 bg-[#FAF9F6] border-b border-[#E4E4E0] px-4 flex items-center justify-between gap-3">
+      <div className="shrink-0 h-12 bg-[#F8FAFC] border-b border-[#E2E8F0] px-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-1.5 min-w-0">
           <button
             type="button"
@@ -129,8 +129,8 @@ export function DocumentViewer({
             aria-label="Toggle table of contents"
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded text-[12.5px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
               tocOpen
-                ? 'bg-[#18181B] text-[#FFFFFF]'
-                : 'text-[#3F3F46] hover:bg-[#E7E7E2]'
+                ? 'bg-[#0F172A] text-[#FFFFFF]'
+                : 'text-[#334155] hover:bg-[#E2E8F0]'
             }`}
           >
             <List className="w-3.5 h-3.5" aria-hidden="true" />
@@ -145,15 +145,15 @@ export function DocumentViewer({
             aria-label="Search document"
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded text-[12.5px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
               searchOpen
-                ? 'bg-[#18181B] text-[#FFFFFF]'
-                : 'text-[#3F3F46] hover:bg-[#E7E7E2]'
+                ? 'bg-[#0F172A] text-[#FFFFFF]'
+                : 'text-[#334155] hover:bg-[#E2E8F0]'
             }`}
           >
             <Search className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Find</span>
           </button>
           {!compactHeader && (
-            <span className="hidden xl:inline text-[12px] text-[#71717A] truncate ml-2">
+            <span className="hidden xl:inline text-[12px] text-[#64748B] truncate ml-2">
               {document.title}
             </span>
           )}
@@ -166,7 +166,7 @@ export function DocumentViewer({
             onClick={() => onPageChange(Math.max(1, currentPage - 1))}
             disabled={currentPage <= 1}
             aria-label="Previous page"
-            className="p-1.5 rounded text-[#3F3F46] hover:bg-[#E7E7E2] disabled:opacity-35 transition-colors cursor-pointer"
+            className="p-1.5 rounded text-[#334155] hover:bg-[#E2E8F0] disabled:opacity-35 transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -178,9 +178,9 @@ export function DocumentViewer({
               value={pageInput}
               onChange={(e) => setPageInput(e.target.value)}
               onBlur={handlePageJumpSubmit}
-              className="w-11 h-7 text-center text-[12.5px] font-mono tabular-nums bg-[#FFFFFF] border border-[#D4D4CF] rounded text-[#18181B] focus:border-[#1D4ED8] focus:outline-none"
+              className="w-11 h-7 text-center text-[12.5px] font-mono tabular-nums bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
             />
-            <span className="text-[12.5px] font-mono tabular-nums text-[#52525B] whitespace-nowrap">
+            <span className="text-[12.5px] font-mono tabular-nums text-[#475569] whitespace-nowrap">
               / {document.totalPages}
             </span>
           </form>
@@ -189,7 +189,7 @@ export function DocumentViewer({
             onClick={() => onPageChange(Math.min(document.totalPages, currentPage + 1))}
             disabled={currentPage >= document.totalPages}
             aria-label="Next page"
-            className="p-1.5 rounded text-[#3F3F46] hover:bg-[#E7E7E2] disabled:opacity-35 transition-colors cursor-pointer"
+            className="p-1.5 rounded text-[#334155] hover:bg-[#E2E8F0] disabled:opacity-35 transition-colors cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -198,16 +198,16 @@ export function DocumentViewer({
 
       {/* Collapsible search drawer */}
       {searchOpen && (
-        <div className="shrink-0 bg-[#FFFFFF] border-b border-[#E4E4E0] px-4 py-3 space-y-2.5">
+        <div className="shrink-0 bg-[#FFFFFF] border-b border-[#E2E8F0] px-4 py-3 space-y-2.5">
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
-              <Search className="w-3.5 h-3.5 text-[#71717A] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search across all pages (e.g. credits, RAG, Qwen, attendance)…"
-                className="w-full h-9 pl-8 pr-8 text-[13px] bg-[#F7F7F5] border border-[#E4E4E0] rounded-md text-[#18181B] placeholder:text-[#71717A] focus:bg-[#FFFFFF] focus:border-[#1D4ED8] focus:outline-none"
+                className="w-full h-9 pl-8 pr-8 text-[13px] bg-[#F1F5F9] border border-[#E2E8F0] rounded-md text-[#0F172A] placeholder:text-[#64748B] focus:bg-[#FFFFFF] focus:border-[#0D9488] focus:outline-none"
                 autoFocus
               />
               {searchQuery && (
@@ -215,7 +215,7 @@ export function DocumentViewer({
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#18181B] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#0F172A] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -224,15 +224,15 @@ export function DocumentViewer({
             <button
               type="button"
               onClick={() => setSearchOpen(false)}
-              className="text-[12.5px] font-medium text-[#52525B] hover:text-[#18181B] px-2 py-1.5 cursor-pointer"
+              className="text-[12.5px] font-medium text-[#475569] hover:text-[#0F172A] px-2 py-1.5 cursor-pointer"
             >
               Close
             </button>
           </div>
           {searchQuery.trim().length >= 2 && (
-            <div className="max-h-48 overflow-y-auto workbench-scroll divide-y divide-[#EFEFEA]">
+            <div className="max-h-48 overflow-y-auto workbench-scroll divide-y divide-[#EEF2F6]">
               {searchResults.length === 0 ? (
-                <p className="text-[12.5px] text-[#71717A] py-2">
+                <p className="text-[12.5px] text-[#64748B] py-2">
                   No pages match “{searchQuery}”.
                 </p>
               ) : (
@@ -244,15 +244,15 @@ export function DocumentViewer({
                       onPageChange(hit.pageNumber);
                       setSearchOpen(false);
                     }}
-                    className="w-full text-left py-2 px-1 hover:bg-[#F7F7F5] transition-colors cursor-pointer"
+                    className="w-full text-left py-2 px-1 hover:bg-[#F1F5F9] transition-colors cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-2 text-[12.5px]">
-                      <span className="font-medium text-[#18181B] truncate">{hit.title}</span>
-                      <span className="font-mono text-[11.5px] tabular-nums text-[#1D4ED8] shrink-0">
+                      <span className="font-medium text-[#0F172A] truncate">{hit.title}</span>
+                      <span className="font-mono text-[11.5px] tabular-nums text-[#0D9488] shrink-0">
                         p. {hit.pageNumber}
                       </span>
                     </div>
-                    <p className="text-[12px] text-[#52525B] line-clamp-1 mt-0.5">{hit.snippet}</p>
+                    <p className="text-[12px] text-[#475569] line-clamp-1 mt-0.5">{hit.snippet}</p>
                   </button>
                 ))
               )}
@@ -263,16 +263,16 @@ export function DocumentViewer({
 
       {/* Collapsible table of contents drawer */}
       {tocOpen && (
-        <div className="shrink-0 max-h-72 overflow-y-auto workbench-scroll bg-[#FFFFFF] border-b border-[#E4E4E0] px-4 py-3">
+        <div className="shrink-0 max-h-72 overflow-y-auto workbench-scroll bg-[#FFFFFF] border-b border-[#E2E8F0] px-4 py-3">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-[13px] font-semibold text-[#18181B]">
+            <h3 className="text-[13px] font-semibold text-[#0F172A]">
               Document Contents · {document.totalPages} pages
             </h3>
             <button
               type="button"
               onClick={() => setTocOpen(false)}
               aria-label="Close contents"
-              className="text-[#71717A] hover:text-[#18181B] cursor-pointer"
+              className="text-[#64748B] hover:text-[#0F172A] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -280,10 +280,10 @@ export function DocumentViewer({
           <div className="space-y-3">
             {groupedToc.map((group) => (
               <div key={group.section}>
-                <p className="text-[11.5px] font-medium text-[#71717A] mb-1">
+                <p className="text-[11.5px] font-medium text-[#64748B] mb-1">
                   {group.section}
                 </p>
-                <div className="divide-y divide-[#F4F4F0]">
+                <div className="divide-y divide-[#F1F5F9]">
                   {group.pages.map((entry) => {
                     const active = entry.pageNumber === currentPage;
                     return (
@@ -296,8 +296,8 @@ export function DocumentViewer({
                         }}
                         className={`w-full flex items-baseline justify-between gap-3 py-1.5 px-2 text-left text-[12.5px] rounded transition-colors cursor-pointer ${
                           active
-                            ? 'bg-[#EFF6FF] text-[#1D4ED8] font-medium'
-                            : 'text-[#3F3F46] hover:bg-[#F7F7F5]'
+                            ? 'bg-[#F0FDFA] text-[#0D9488] font-medium'
+                            : 'text-[#334155] hover:bg-[#F1F5F9]'
                         }`}
                       >
                         <span className="truncate">{entry.title}</span>
@@ -316,7 +316,7 @@ export function DocumentViewer({
 
       {/* Active citation banner (shown when inspecting a cited passage) */}
       {isCitedPage && activeCitation && (
-        <div className="shrink-0 bg-[#FFFBEB] border-b border-[#FDE68A] px-5 py-2 flex items-center justify-between gap-3 text-[12.5px] text-[#78350F]">
+        <div className="shrink-0 bg-[#F0FDFA] border-b border-[#99F6E4] px-5 py-2 flex items-center justify-between gap-3 text-[12.5px] text-[#115E59]">
           <span className="truncate">
             Viewing cited passage #{activeCitation.rank} from page{' '}
             <strong className="font-mono tabular-nums">{activeCitation.pageNumber}</strong>
@@ -338,22 +338,22 @@ export function DocumentViewer({
         ref={scrollContainerRef}
         className="flex-1 min-h-0 overflow-y-auto overscroll-contain workbench-scroll p-5 lg:p-7"
       >
-        <article className="max-w-[740px] mx-auto bg-[#FFFFFF] border border-[#E2E2DC] rounded-[4px] shadow-[0_1px_3px_rgba(24,24,27,0.04)] px-7 py-9 sm:px-11 sm:py-11 min-h-[540px] flex flex-col justify-between">
+        <article className="max-w-[740px] mx-auto bg-[#FFFFFF] border border-[#E2E8F0] rounded-[4px] shadow-[0_1px_3px_rgba(24,24,27,0.04)] px-7 py-9 sm:px-11 sm:py-11 min-h-[540px] flex flex-col justify-between">
           <div>
             {/* Running page header */}
-            <div className="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-[#ECECE6] text-[12px] text-[#71717A]">
+            <div className="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-[#E2E8F0] text-[12px] text-[#64748B]">
               <span className="truncate">{pageData.section}</span>
               <span className="font-mono tabular-nums shrink-0">
                 Page {pageData.pageNumber} of {document.totalPages}
               </span>
             </div>
 
-            <h2 className="font-display text-[22px] sm:text-[25px] font-semibold tracking-tight text-[#18181B] leading-[1.22] mb-6 [text-wrap:balance]">
+            <h2 className="font-display text-[22px] sm:text-[25px] font-semibold tracking-tight text-[#0F172A] leading-[1.22] mb-6 [text-wrap:balance]">
               {pageData.title}
             </h2>
 
             {/* Page body text rendered in textbook serif */}
-            <div className="doc-prose space-y-4 text-[15.5px] leading-[1.72] text-[#27272A]">
+            <div className="doc-prose space-y-4 text-[15.5px] leading-[1.72] text-[#1E293B]">
               {paragraphs.map((para, idx) => (
                 <p key={idx} className="whitespace-pre-line">
                   {highlightText(para, highlightTerms, Boolean(isCitedPage))}
@@ -364,31 +364,31 @@ export function DocumentViewer({
             {/* Structured academic table if present on this page */}
             {pageData.tableData && (
               <div className="mt-7 overflow-x-auto">
-                <p className="text-[12.5px] font-medium text-[#3F3F46] mb-2.5">
+                <p className="text-[12.5px] font-medium text-[#334155] mb-2.5">
                   {pageData.tableData.caption}
                 </p>
                 <table className="w-full border-collapse text-left text-[13px]">
                   <thead>
-                    <tr className="border-y border-[#D4D4CF] bg-[#FAF9F6]">
+                    <tr className="border-y border-[#CBD5E1] bg-[#F8FAFC]">
                       {pageData.tableData.headers.map((header) => (
                         <th
                           key={header}
-                          className="py-2 px-3 font-semibold text-[#18181B] whitespace-nowrap"
+                          className="py-2 px-3 font-semibold text-[#0F172A] whitespace-nowrap"
                         >
                           {header}
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECECE6]">
+                  <tbody className="divide-y divide-[#E2E8F0]">
                     {pageData.tableData.rows.map((row, rIdx) => (
-                      <tr key={rIdx} className="hover:bg-[#FAF9F6]">
+                      <tr key={rIdx} className="hover:bg-[#F8FAFC]">
                         {row.map((cell, cIdx) => {
                           const isNumeric = /^[\d.,%–\-+ ]+$/.test(cell.trim());
                           return (
                             <td
                               key={cIdx}
-                              className={`py-2 px-3 text-[#27272A] ${
+                              className={`py-2 px-3 text-[#1E293B] ${
                                 isNumeric ? 'font-mono text-[12px] tabular-nums whitespace-nowrap' : ''
                               }`}
                             >
@@ -405,7 +405,7 @@ export function DocumentViewer({
           </div>
 
           {/* Running page footer */}
-          <div className="mt-10 pt-4 border-t border-[#ECECE6] flex items-center justify-between text-[11.5px] text-[#71717A]">
+          <div className="mt-10 pt-4 border-t border-[#E2E8F0] flex items-center justify-between text-[11.5px] text-[#64748B]">
             <span className="truncate pr-4">{document.title}</span>
             <span className="font-mono tabular-nums shrink-0">{pageData.pageNumber}</span>
           </div>

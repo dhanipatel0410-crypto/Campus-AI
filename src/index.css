@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-serif: "Source Serif 4", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
@@ -16,8 +16,8 @@
     margin: 0;
     overflow: hidden;
     font-family: var(--font-sans);
-    color: #18181b;
-    background-color: #f6f6f3;
+    color: #0f172a;
+    background-color: #f4f6f8;
   }
 
   h1,
@@ -35,23 +35,23 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle citation highlight wash inside document reader */
+/* Citation highlight wash inside document reader */
 .citation-mark {
-  background-color: #fef3c7;
-  color: #78350f;
+  background-color: #ccfbf1;
+  color: #134e4a;
   border-radius: 3px;
   padding: 0 2px;
-  box-shadow: inset 0 -1.5px 0 #d97706;
+  box-shadow: inset 0 -1.5px 0 #0d9488;
   transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .citation-mark-active {
-  background-color: #fde68a;
-  color: #451a03;
-  box-shadow: inset 0 -2px 0 #b45309;
+  background-color: #99f6e4;
+  color: #042f2e;
+  box-shadow: inset 0 -2px 0 #0f766e;
 }
 
-/* Thin neutral scrollbars for split workbench panes */
+/* Clean minimal scrollbars */
 .workbench-scroll::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -62,17 +62,26 @@
 }
 
 .workbench-scroll::-webkit-scrollbar-thumb {
-  background: #d4d4cf;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 .workbench-scroll::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a2;
+  background: #94a3b8;
 }
 
-/* Focus ring accessibility */
+/* Dark sidebar scrollbar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
 :focus-visible {
-  outline: 2px solid #1d4ed8;
+  outline: 2px solid #0d9488;
   outline-offset: 2px;
 }
 

@@ -78,21 +78,21 @@ def ask(question: str):
   };
 
   return (
-    <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain workbench-scroll bg-[#F6F6F3] px-5 py-8 lg:px-10">
+    <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain workbench-scroll bg-[#F4F6F8] px-5 py-8 lg:px-10">
       <div className="max-w-[960px] mx-auto space-y-10">
         {/* Intro */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E4E4E0]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
           <div className="max-w-[60ch]">
-            <h1 className="font-display text-[28px] sm:text-[32px] font-semibold tracking-[-0.02em] text-[#18181B] leading-[1.15]">
+            <h1 className="font-display text-[28px] sm:text-[32px] font-semibold tracking-[-0.02em] text-[#0F172A] leading-[1.15]">
               On-device small language models
             </h1>
-            <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#52525B]">
+            <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#475569]">
               Pick an open-source model with fewer than 4 billion parameters to run directly in your browser using WebGPU or WebAssembly. Weights are downloaded once and cached locally with zero paid APIs or cloud inference.
             </p>
           </div>
-          <div className="text-[12.5px] text-[#52525B] shrink-0">
+          <div className="text-[12.5px] text-[#475569] shrink-0">
             <span>Device WebGPU: </span>
-            <span className="font-medium text-[#18181B]">
+            <span className="font-medium text-[#0F172A]">
               {webGpuSupported === null
                 ? 'Checking…'
                 : webGpuSupported
@@ -104,11 +104,11 @@ def ask(question: str):
 
         {/* Model selection table */}
         <section aria-labelledby="catalog-heading" className="space-y-4">
-          <h2 id="catalog-heading" className="font-display text-[18px] font-semibold text-[#18181B]">
+          <h2 id="catalog-heading" className="font-display text-[18px] font-semibold text-[#0F172A]">
             1. Select an open-source model (&lt; 4B parameters)
           </h2>
 
-          <div className="divide-y divide-[#E4E4E0] border border-[#E4E4E0] rounded-lg bg-[#FFFFFF] overflow-hidden">
+          <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-lg bg-[#FFFFFF] overflow-hidden">
             {models.map((model) => {
               const isSelected = model.id === selectedModelId;
               const isLoaded = modelStatus === 'ready' && loadedModelId === model.id;
@@ -118,7 +118,7 @@ def ask(question: str):
                   type="button"
                   onClick={() => onSelectModel(model.id)}
                   className={`w-full text-left px-5 py-4 transition-colors cursor-pointer ${
-                    isSelected ? 'bg-[#F8FAFC]' : 'hover:bg-[#FAF9F6]'
+                    isSelected ? 'bg-[#F8FAFC]' : 'hover:bg-[#F8FAFC]'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -127,13 +127,13 @@ def ask(question: str):
                         aria-hidden="true"
                         className={`w-4 h-4 rounded-full border shrink-0 flex items-center justify-center ${
                           isSelected
-                            ? 'border-[#1D4ED8] bg-[#1D4ED8]'
+                            ? 'border-[#0D9488] bg-[#0D9488]'
                             : 'border-[#A1A1AA] bg-[#FFFFFF]'
                         }`}
                       >
                         {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF]" />}
                       </span>
-                      <span className="font-display text-[16px] font-semibold text-[#18181B]">
+                      <span className="font-display text-[16px] font-semibold text-[#0F172A]">
                         {model.label}
                       </span>
                       {isLoaded && (
@@ -143,7 +143,7 @@ def ask(question: str):
                       )}
                     </div>
 
-                    <div className="flex items-center gap-3 text-[12px] font-mono tabular-nums text-[#52525B] pl-7 sm:pl-0 shrink-0">
+                    <div className="flex items-center gap-3 text-[12px] font-mono tabular-nums text-[#475569] pl-7 sm:pl-0 shrink-0">
                       <span>{model.parameters}</span>
                       <span aria-hidden="true">·</span>
                       <span>~{model.approxDownloadMB} MB ({model.quantization})</span>
@@ -151,7 +151,7 @@ def ask(question: str):
                       <span className="font-sans">{model.license}</span>
                     </div>
                   </div>
-                  <p className="mt-1.5 pl-7 text-[13.5px] leading-[1.55] text-[#52525B] max-w-[70ch]">
+                  <p className="mt-1.5 pl-7 text-[13.5px] leading-[1.55] text-[#475569] max-w-[70ch]">
                     {model.summary}
                   </p>
                 </button>
@@ -161,13 +161,13 @@ def ask(question: str):
 
           {/* Runtime controls & load action */}
           <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <label className="inline-flex items-center gap-2.5 text-[13.5px] text-[#3F3F46] cursor-pointer select-none">
+            <label className="inline-flex items-center gap-2.5 text-[13.5px] text-[#334155] cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={preferWebGPU}
                 onChange={(e) => onTogglePreferWebGPU(e.target.checked)}
                 disabled={!webGpuSupported}
-                className="w-4 h-4 accent-[#1D4ED8] rounded"
+                className="w-4 h-4 accent-[#0D9488] rounded"
               />
               <span>
                 Use WebGPU acceleration when available (falls back automatically to CPU WebAssembly)
@@ -179,7 +179,7 @@ def ask(question: str):
                 <button
                   type="button"
                   onClick={onSwitchToAssistant}
-                  className="px-4 py-2 rounded-md bg-[#1D4ED8] text-[#FFFFFF] text-[13.5px] font-medium hover:bg-[#1E40AF] transition-colors whitespace-nowrap cursor-pointer"
+                  className="px-4 py-2 rounded-md bg-[#0D9488] text-[#FFFFFF] text-[13.5px] font-medium hover:bg-[#0F766E] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   Ask questions with {selectedModel.shortName}
                 </button>
@@ -188,7 +188,7 @@ def ask(question: str):
                   type="button"
                   onClick={onLoadModel}
                   disabled={modelStatus === 'loading'}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#18181B] text-[#FFFFFF] text-[13.5px] font-medium hover:bg-[#27272A] disabled:opacity-60 transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#0F172A] text-[#FFFFFF] text-[13.5px] font-medium hover:bg-[#1E293B] disabled:opacity-60 transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   <span>
@@ -203,19 +203,19 @@ def ask(question: str):
 
           {/* Progress bar / status feedback */}
           {modelStatus === 'loading' && (
-            <div className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E4E4E0] space-y-2.5">
+            <div className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-2.5">
               <div className="flex items-center justify-between text-[13px]">
-                <span className="font-medium text-[#18181B]">{statusDetail || 'Downloading quantized model weights…'}</span>
-                <span className="font-mono tabular-nums text-[#52525B]">{overallProgress}%</span>
+                <span className="font-medium text-[#0F172A]">{statusDetail || 'Downloading quantized model weights…'}</span>
+                <span className="font-mono tabular-nums text-[#475569]">{overallProgress}%</span>
               </div>
-              <div className="h-2 w-full rounded-full bg-[#EFEFEA] overflow-hidden">
+              <div className="h-2 w-full rounded-full bg-[#EEF2F6] overflow-hidden">
                 <div
-                  className="h-full bg-[#1D4ED8] transition-all duration-200"
+                  className="h-full bg-[#0D9488] transition-all duration-200"
                   style={{ width: `${Math.max(4, overallProgress)}%` }}
                 />
               </div>
               {progressList.length > 0 && (
-                <div className="pt-1 space-y-1 text-[11.5px] font-mono text-[#71717A] max-h-24 overflow-y-auto workbench-scroll">
+                <div className="pt-1 space-y-1 text-[11.5px] font-mono text-[#64748B] max-h-24 overflow-y-auto workbench-scroll">
                   {progressList.map((f) => (
                     <div key={f.file} className="flex items-center justify-between gap-4">
                       <span className="truncate">{f.file}</span>
@@ -255,38 +255,38 @@ def ask(question: str):
         </section>
 
         {/* Architecture & Privacy verification */}
-        <section aria-labelledby="specs-heading" className="space-y-4 pt-4 border-t border-[#E4E4E0]">
-          <h2 id="specs-heading" className="font-display text-[18px] font-semibold text-[#18181B]">
+        <section aria-labelledby="specs-heading" className="space-y-4 pt-4 border-t border-[#E2E8F0]">
+          <h2 id="specs-heading" className="font-display text-[18px] font-semibold text-[#0F172A]">
             2. Local pipeline specifications
           </h2>
-          <div className="overflow-x-auto border border-[#E4E4E0] rounded-lg bg-[#FFFFFF]">
+          <div className="overflow-x-auto border border-[#E2E8F0] rounded-lg bg-[#FFFFFF]">
             <table className="w-full text-left text-[13.5px] border-collapse">
-              <tbody className="divide-y divide-[#ECECE6]">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 <tr>
-                  <th className="py-3 px-4 font-medium text-[#52525B] w-56">Inference engine</th>
-                  <td className="py-3 px-4 text-[#18181B]">
+                  <th className="py-3 px-4 font-medium text-[#475569] w-56">Inference engine</th>
+                  <td className="py-3 px-4 text-[#0F172A]">
                     Transformers.js ONNX Runtime (WebGPU / WebAssembly SIMD inside a Web Worker)
                   </td>
                 </tr>
                 <tr>
-                  <th className="py-3 px-4 font-medium text-[#52525B]">Cloud or paid APIs used</th>
-                  <td className="py-3 px-4 text-[#18181B]">None (zero server-side LLM calls, zero API keys)</td>
+                  <th className="py-3 px-4 font-medium text-[#475569]">Cloud or paid APIs used</th>
+                  <td className="py-3 px-4 text-[#0F172A]">None (zero server-side LLM calls, zero API keys)</td>
                 </tr>
                 <tr>
-                  <th className="py-3 px-4 font-medium text-[#52525B]">Document parsing</th>
-                  <td className="py-3 px-4 text-[#18181B]">
+                  <th className="py-3 px-4 font-medium text-[#475569]">Document parsing</th>
+                  <td className="py-3 px-4 text-[#0F172A]">
                     PDF.js client-side extraction preserving exact 1-based page numbers
                   </td>
                 </tr>
                 <tr>
-                  <th className="py-3 px-4 font-medium text-[#52525B]">Retrieval &amp; grounding</th>
-                  <td className="py-3 px-4 text-[#18181B]">
+                  <th className="py-3 px-4 font-medium text-[#475569]">Retrieval &amp; grounding</th>
+                  <td className="py-3 px-4 text-[#0F172A]">
                     On-device BM25 with title weighting, bigram phrase boost, and page-bound passage chunks
                   </td>
                 </tr>
                 <tr>
-                  <th className="py-3 px-4 font-medium text-[#52525B]">Source attribution</th>
-                  <td className="py-3 px-4 text-[#18181B]">
+                  <th className="py-3 px-4 font-medium text-[#475569]">Source attribution</th>
+                  <td className="py-3 px-4 text-[#0F172A]">
                     Inline clickable <span className="font-mono text-[12px]">[p. X]</span> markers plus verbatim excerpt cards linked to the Document Reader
                   </td>
                 </tr>
@@ -296,24 +296,24 @@ def ask(question: str):
         </section>
 
         {/* Optional local CLI / Ollama companion */}
-        <section aria-labelledby="ollama-heading" className="space-y-4 pt-4 border-t border-[#E4E4E0]">
+        <section aria-labelledby="ollama-heading" className="space-y-4 pt-4 border-t border-[#E2E8F0]">
           <div className="flex items-center gap-2">
-            <Terminal className="w-4 h-4 text-[#52525B]" aria-hidden="true" />
-            <h2 id="ollama-heading" className="font-display text-[18px] font-semibold text-[#18181B]">
+            <Terminal className="w-4 h-4 text-[#475569]" aria-hidden="true" />
+            <h2 id="ollama-heading" className="font-display text-[18px] font-semibold text-[#0F172A]">
               3. Optional offline terminal script (Ollama + Python)
             </h2>
           </div>
-          <p className="text-[13.5px] leading-[1.6] text-[#52525B] max-w-[68ch]">
+          <p className="text-[13.5px] leading-[1.6] text-[#475569] max-w-[68ch]">
             If you also want to demonstrate the same &lt;4B open-source model offline in Python with your PDF file on disk, copy the command and script below.
           </p>
 
-          <div className="rounded-lg border border-[#E4E4E0] bg-[#FFFFFF] overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#FAF9F6] border-b border-[#ECECE6] text-[12px] text-[#52525B]">
+          <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#F8FAFC] border-b border-[#E2E8F0] text-[12px] text-[#475569]">
               <span>Pull and run locally with Ollama</span>
               <button
                 type="button"
                 onClick={() => handleCopy('ollama', ollamaCmd)}
-                className="inline-flex items-center gap-1.5 text-[#18181B] hover:text-[#1D4ED8] font-medium cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[#0F172A] hover:text-[#0D9488] font-medium cursor-pointer"
               >
                 {copiedKey === 'ollama' ? (
                   <>
@@ -328,16 +328,16 @@ def ask(question: str):
                 )}
               </button>
             </div>
-            <pre className="p-4 text-[12.5px] font-mono text-[#18181B] overflow-x-auto">{ollamaCmd}</pre>
+            <pre className="p-4 text-[12.5px] font-mono text-[#0F172A] overflow-x-auto">{ollamaCmd}</pre>
           </div>
 
-          <div className="rounded-lg border border-[#E4E4E0] bg-[#FFFFFF] overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#FAF9F6] border-b border-[#ECECE6] text-[12px] text-[#52525B]">
+          <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#F8FAFC] border-b border-[#E2E8F0] text-[12px] text-[#475569]">
               <span>Minimal local RAG script (rag_local.py)</span>
               <button
                 type="button"
                 onClick={() => handleCopy('python', pythonSnippet)}
-                className="inline-flex items-center gap-1.5 text-[#18181B] hover:text-[#1D4ED8] font-medium cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[#0F172A] hover:text-[#0D9488] font-medium cursor-pointer"
               >
                 {copiedKey === 'python' ? (
                   <>
@@ -352,7 +352,7 @@ def ask(question: str):
                 )}
               </button>
             </div>
-            <pre className="p-4 text-[12px] leading-[1.6] font-mono text-[#18181B] overflow-x-auto">
+            <pre className="p-4 text-[12px] leading-[1.6] font-mono text-[#0F172A] overflow-x-auto">
               {pythonSnippet}
             </pre>
           </div>

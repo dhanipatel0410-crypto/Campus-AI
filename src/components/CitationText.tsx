@@ -68,8 +68,8 @@ function renderLineWithCitations(
         title={`Jump to page ${part.page}`}
         className={`inline-flex items-center align-baseline mx-0.5 px-1.5 py-[1px] rounded font-mono text-[11.5px] font-medium tabular-nums transition-colors cursor-pointer ${
           isActive
-            ? 'bg-[#1D4ED8] text-[#FFFFFF]'
-            : 'bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE]'
+            ? 'bg-[#0D9488] text-[#FFFFFF]'
+            : 'bg-[#F0FDFA] text-[#0F766E] hover:bg-[#CCFBF1]'
         }`}
       >
         {part.label}

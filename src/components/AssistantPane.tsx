@@ -104,12 +104,12 @@ export function AssistantPane({
   return (
     <section
       aria-label="Question answering assistant"
-      className="flex flex-col h-full min-h-0 overflow-hidden bg-[#FFFFFF] border-r border-[#E4E4E0]"
+      className="flex flex-col h-full min-h-0 overflow-hidden bg-[#FFFFFF] border-r border-[#E2E8F0]"
     >
       {/* Compact context bar */}
-      <div className="shrink-0 h-12 bg-[#FAF9F6] border-b border-[#E4E4E0] px-5 flex items-center justify-between gap-4">
-        <div className="min-w-0 flex items-center gap-2 text-[12.5px] text-[#52525B]">
-          <span className="truncate font-medium text-[#18181B]">
+      <div className="shrink-0 h-12 bg-[#F8FAFC] border-b border-[#E2E8F0] px-5 flex items-center justify-between gap-4">
+        <div className="min-w-0 flex items-center gap-2 text-[12.5px] text-[#475569]">
+          <span className="truncate font-medium text-[#0F172A]">
             {document.totalPages} pages
           </span>
           <span aria-hidden="true">·</span>
@@ -121,7 +121,7 @@ export function AssistantPane({
             <button
               type="button"
               onClick={onOpenModelPanel}
-              className="text-[12.5px] font-medium text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#93C5FD] whitespace-nowrap cursor-pointer"
+              className="text-[12.5px] font-medium text-[#0D9488] hover:text-[#0F766E] underline underline-offset-4 decoration-[#5EEAD4] whitespace-nowrap cursor-pointer"
             >
               Load model
             </button>
@@ -130,7 +130,7 @@ export function AssistantPane({
             <button
               type="button"
               onClick={onClearChat}
-              className="inline-flex items-center gap-1 text-[12.5px] text-[#52525B] hover:text-[#18181B] whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1 text-[12.5px] text-[#475569] hover:text-[#0F172A] whitespace-nowrap cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Clear</span>
@@ -141,7 +141,7 @@ export function AssistantPane({
 
       {/* Warning notice if PDF parse error or <40 pages */}
       {(pdfError || (isCustomUpload && document.totalPages < 40)) && (
-        <div className="shrink-0 px-5 py-2.5 bg-[#FFFBEB] border-b border-[#FDE68A] flex items-center justify-between gap-3 text-[12.5px] text-[#78350F]">
+        <div className="shrink-0 px-5 py-2.5 bg-[#F0FDFA] border-b border-[#99F6E4] flex items-center justify-between gap-3 text-[12.5px] text-[#115E59]">
           <p className="min-w-0">
             {pdfError
               ? pdfError
@@ -166,15 +166,15 @@ export function AssistantPane({
       >
         {messages.length === 0 && !isGenerating ? (
           <div className="max-w-[600px] mx-auto pt-4 lg:pt-8">
-            <h1 className="font-display text-[28px] sm:text-[32px] font-semibold tracking-[-0.02em] text-[#18181B] leading-[1.15] [text-wrap:balance]">
+            <h1 className="font-display text-[28px] sm:text-[32px] font-semibold tracking-[-0.02em] text-[#0F172A] leading-[1.15] [text-wrap:balance]">
               Ask anything about your document, answered on-device.
             </h1>
-            <p className="mt-3 text-[14.5px] leading-[1.6] text-[#52525B] max-w-[54ch]">
+            <p className="mt-3 text-[14.5px] leading-[1.6] text-[#475569] max-w-[54ch]">
               {document.title} is indexed locally in your browser with page-level citation tracking.
               Every answer displays the exact pages and verbatim passages used.
             </p>
 
-            <div className="mt-6 pt-5 border-t border-[#ECECE6] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-[#52525B]">
+            <div className="mt-6 pt-5 border-t border-[#E2E8F0] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-[#475569]">
               <span>Zero cloud APIs</span>
               <span aria-hidden="true">·</span>
               <span>Model under 4B parameters</span>
@@ -183,19 +183,19 @@ export function AssistantPane({
             </div>
 
             {modelStatus !== 'ready' && (
-              <div className="mt-6 p-4 rounded-lg bg-[#F7F7F5] border border-[#E4E4E0] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div className="text-[13px] leading-[1.5] text-[#3F3F46]">
-                  <p className="font-medium text-[#18181B]">
+              <div className="mt-6 p-4 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div className="text-[13px] leading-[1.5] text-[#334155]">
+                  <p className="font-medium text-[#0F172A]">
                     Local neural model not yet downloaded
                   </p>
-                  <p className="text-[#52525B] mt-0.5">
+                  <p className="text-[#475569] mt-0.5">
                     Questions currently return instant verbatim passages. Download {selectedModel.shortName} ({selectedModel.approxDownloadMB} MB) to run neural generation on-device.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={onOpenModelPanel}
-                  className="px-3.5 py-2 rounded-md bg-[#1D4ED8] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#1E40AF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-3.5 py-2 rounded-md bg-[#0D9488] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#0F766E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Open Local Model
                 </button>
@@ -203,20 +203,20 @@ export function AssistantPane({
             )}
 
             <div className="mt-8">
-              <p className="text-[12px] font-medium text-[#71717A] mb-2.5">
+              <p className="text-[12px] font-medium text-[#64748B] mb-2.5">
                 Suggested questions
               </p>
-              <div className="divide-y divide-[#ECECE6] border-y border-[#ECECE6]">
+              <div className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
                 {suggestedQuestions.map((q) => (
                   <button
                     key={q}
                     type="button"
                     onClick={() => onAsk(q)}
-                    className="w-full py-3 text-left flex items-center justify-between gap-4 text-[14px] text-[#27272A] hover:text-[#1D4ED8] transition-colors group cursor-pointer"
+                    className="w-full py-3 text-left flex items-center justify-between gap-4 text-[14px] text-[#1E293B] hover:text-[#0D9488] transition-colors group cursor-pointer"
                   >
                     <span className="leading-[1.45]">{q}</span>
                     <ArrowRight
-                      className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#1D4ED8] group-hover:translate-x-0.5 transition-all shrink-0"
+                      className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#0D9488] group-hover:translate-x-0.5 transition-all shrink-0"
                       aria-hidden="true"
                     />
                   </button>
@@ -228,7 +228,7 @@ export function AssistantPane({
               <button
                 type="button"
                 onClick={onResetDocument}
-                className="mt-5 text-[12.5px] font-medium text-[#52525B] hover:text-[#18181B] underline underline-offset-4 cursor-pointer"
+                className="mt-5 text-[12.5px] font-medium text-[#475569] hover:text-[#0F172A] underline underline-offset-4 cursor-pointer"
               >
                 Switch back to bundled 48-page AICTE curriculum
               </button>
@@ -242,15 +242,15 @@ export function AssistantPane({
                 <article key={msg.id} className="space-y-4">
                   {/* Question */}
                   <div className="flex items-start justify-end">
-                    <div className="max-w-[88%] rounded-lg bg-[#F4F4F0] px-4 py-2.5 text-[14.5px] leading-[1.5] text-[#18181B] font-medium">
+                    <div className="max-w-[88%] rounded-lg bg-[#F1F5F9] px-4 py-2.5 text-[14.5px] leading-[1.5] text-[#0F172A] font-medium">
                       {msg.question}
                     </div>
                   </div>
 
                   {/* Answer block */}
                   <div className="space-y-3">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#71717A]">
-                      <span className="font-medium text-[#18181B]">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#64748B]">
+                      <span className="font-medium text-[#0F172A]">
                         {msg.mode === 'local-llm' ? msg.modelName : 'Verbatim Passage Match'}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -283,11 +283,11 @@ export function AssistantPane({
 
                     {/* Source passages used for this answer */}
                     {msg.citations.length > 0 && (
-                      <div className="pt-2 border-t border-[#ECECE6]">
+                      <div className="pt-2 border-t border-[#E2E8F0]">
                         <button
                           type="button"
                           onClick={() => toggleEvidence(msg.id)}
-                          className="w-full flex items-center justify-between py-1.5 text-[12.5px] font-medium text-[#3F3F46] hover:text-[#18181B] cursor-pointer"
+                          className="w-full flex items-center justify-between py-1.5 text-[12.5px] font-medium text-[#334155] hover:text-[#0F172A] cursor-pointer"
                         >
                           <span>
                             Sources used ({msg.citations.length}{' '}
@@ -298,14 +298,14 @@ export function AssistantPane({
                             )
                           </span>
                           {isOpen ? (
-                            <ChevronUp className="w-4 h-4 text-[#71717A]" aria-hidden="true" />
+                            <ChevronUp className="w-4 h-4 text-[#64748B]" aria-hidden="true" />
                           ) : (
-                            <ChevronDown className="w-4 h-4 text-[#71717A]" aria-hidden="true" />
+                            <ChevronDown className="w-4 h-4 text-[#64748B]" aria-hidden="true" />
                           )}
                         </button>
 
                         {isOpen && (
-                          <div className="mt-1.5 divide-y divide-[#ECECE6] border border-[#E4E4E0] rounded-md bg-[#FAF9F6] overflow-hidden">
+                          <div className="mt-1.5 divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-md bg-[#F8FAFC] overflow-hidden">
                             {msg.citations.map((cit) => {
                               const selected =
                                 activeCitation?.chunkId === cit.chunkId;
@@ -316,19 +316,19 @@ export function AssistantPane({
                                   onClick={() => onSelectCitation(cit)}
                                   className={`w-full text-left px-3.5 py-2.5 transition-colors cursor-pointer ${
                                     selected
-                                      ? 'bg-[#FFFBEB]'
+                                      ? 'bg-[#F0FDFA]'
                                       : 'hover:bg-[#FFFFFF]'
                                   }`}
                                 >
                                   <div className="flex items-baseline justify-between gap-3">
-                                    <span className="text-[12.5px] font-semibold text-[#18181B] truncate">
+                                    <span className="text-[12.5px] font-semibold text-[#0F172A] truncate">
                                       {cit.title}
                                     </span>
-                                    <span className="font-mono text-[11.5px] tabular-nums text-[#1D4ED8] shrink-0">
+                                    <span className="font-mono text-[11.5px] tabular-nums text-[#0D9488] shrink-0">
                                       Page {cit.pageNumber} · {Math.round(cit.score * 100)}%
                                     </span>
                                   </div>
-                                  <p className="mt-1 doc-prose text-[13px] leading-[1.52] text-[#3F3F46] line-clamp-2">
+                                  <p className="mt-1 doc-prose text-[13px] leading-[1.52] text-[#334155] line-clamp-2">
                                     {cit.excerpt}
                                   </p>
                                 </button>
@@ -347,13 +347,13 @@ export function AssistantPane({
             {isGenerating && (
               <article className="space-y-4">
                 <div className="flex items-start justify-end">
-                  <div className="max-w-[88%] rounded-lg bg-[#F4F4F0] px-4 py-2.5 text-[14.5px] leading-[1.5] text-[#18181B] font-medium">
+                  <div className="max-w-[88%] rounded-lg bg-[#F1F5F9] px-4 py-2.5 text-[14.5px] leading-[1.5] text-[#0F172A] font-medium">
                     {streamingQuestion}
                   </div>
                 </div>
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-[12px] text-[#71717A]">
-                    <span className="font-medium text-[#18181B]">
+                  <div className="flex items-center gap-2 text-[12px] text-[#64748B]">
+                    <span className="font-medium text-[#0F172A]">
                       {selectedModel.shortName}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -368,14 +368,14 @@ export function AssistantPane({
                       onJumpToPage={(page) => onJumpToPage(page, streamingCitations)}
                     />
                   ) : (
-                    <p className="text-[14px] text-[#71717A]">
+                    <p className="text-[14px] text-[#64748B]">
                       Reading retrieved passages and preparing first token…
                     </p>
                   )}
                   {streamingCitations.length > 0 && (
-                    <div className="pt-2 border-t border-[#ECECE6] text-[12px] text-[#52525B]">
+                    <div className="pt-2 border-t border-[#E2E8F0] text-[12px] text-[#475569]">
                       Retrieved pages:{' '}
-                      <span className="font-mono tabular-nums text-[#1D4ED8]">
+                      <span className="font-mono tabular-nums text-[#0D9488]">
                         {Array.from(new Set(streamingCitations.map((c) => c.pageNumber))).join(', ')}
                       </span>
                     </div>
@@ -391,7 +391,7 @@ export function AssistantPane({
       {/* Composer */}
       <form
         onSubmit={handleSubmit}
-        className="shrink-0 bg-[#FFFFFF] border-t border-[#E4E4E0] px-5 py-3.5 lg:px-7"
+        className="shrink-0 bg-[#FFFFFF] border-t border-[#E2E8F0] px-5 py-3.5 lg:px-7"
       >
         <div className="max-w-[660px] mx-auto flex items-end gap-2.5">
           <textarea
@@ -401,13 +401,13 @@ export function AssistantPane({
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={`Ask a question about ${document.totalPages} pages…`}
-            className="flex-1 min-h-[42px] max-h-28 resize-none px-3.5 py-2.5 rounded-md border border-[#D4D4CF] bg-[#FAF9F6] text-[14px] text-[#18181B] placeholder:text-[#71717A] focus:bg-[#FFFFFF] focus:border-[#1D4ED8] focus:outline-none leading-[1.45]"
+            className="flex-1 min-h-[42px] max-h-28 resize-none px-3.5 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-[14px] text-[#0F172A] placeholder:text-[#64748B] focus:bg-[#FFFFFF] focus:border-[#0D9488] focus:outline-none leading-[1.45]"
           />
           {isGenerating ? (
             <button
               type="button"
               onClick={onStop}
-              className="h-[42px] px-4 rounded-md bg-[#18181B] text-[#FFFFFF] text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-[#27272A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-[42px] px-4 rounded-md bg-[#0F172A] text-[#FFFFFF] text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Square className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
               <span>Stop</span>
@@ -416,14 +416,14 @@ export function AssistantPane({
             <button
               type="submit"
               disabled={!input.trim()}
-              className="h-[42px] px-4 rounded-md bg-[#1D4ED8] text-[#FFFFFF] text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-[#1E40AF] disabled:opacity-45 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-[42px] px-4 rounded-md bg-[#0D9488] text-[#FFFFFF] text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-[#0F766E] disabled:opacity-45 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Ask</span>
             </button>
           )}
         </div>
-        <p className="max-w-[660px] mx-auto mt-2 text-[11.5px] text-[#71717A]">
+        <p className="max-w-[660px] mx-auto mt-2 text-[11.5px] text-[#64748B]">
           All retrieval and model inference run locally inside your browser — no prompts or PDF text leave your device.
         </p>
       </form>

@@ -15,7 +15,8 @@ import {
   retrieveCitations,
 } from './lib/retriever';
 import { parsePdfFile } from './lib/pdfParser';
-import { Header } from './components/Header';
+import { Sidebar } from './components/Sidebar';
+import { DashboardHome } from './components/DashboardHome';
 import { AssistantPane } from './components/AssistantPane';
 import { DocumentViewer } from './components/DocumentViewer';
 import { ModelPanel } from './components/ModelPanel';
@@ -25,7 +26,7 @@ import { UniversitiesPanel } from './components/UniversitiesPanel';
 const MODEL_PREF_KEY = 'localdoc_selected_model';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('assistant');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
   const [document, setDocument] = useState<LoadedDocument>(AICTE_CURRICULUM_DOC);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [isParsingPdf, setIsParsingPdf] = useState(false);
@@ -432,7 +433,7 @@ export default function App() {
   }, [document]);
 
   return (
-    <div className="h-dvh w-full flex flex-col overflow-hidden bg-[#F6F6F3]">
+    <div className="h-dvh w-full flex flex-col lg:flex-row overflow-hidden bg-[#F4F6F8]">
       <input
         ref={fileInputRef}
         type="file"
@@ -441,25 +442,30 @@ export default function App() {
         className="hidden"
       />
 
-      <Header
+      <Sidebar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         onTriggerUpload={() => fileInputRef.current?.click()}
         isParsingPdf={isParsingPdf}
+        documentTitle={document.title}
+        totalPages={document.totalPages}
+        modelShortName={selectedModel.shortName}
+        modelReady={modelStatus === 'ready'}
       />
 
+      <div className="flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden">
       {/* Live PDF parsing progress bar */}
       {isParsingPdf && pdfProgress && (
-        <div className="shrink-0 bg-[#EFF6FF] border-b border-[#BFDBFE] px-5 py-2 flex items-center justify-between gap-4 text-[12.5px] text-[#1E3A8A]">
+        <div className="shrink-0 bg-[#F0FDFA] border-b border-[#99F6E4] px-5 py-2 flex items-center justify-between gap-4 text-[12.5px] text-[#115E59]">
           <span>
             Extracting text locally from PDF… page{' '}
             <strong className="font-mono tabular-nums">
               {pdfProgress.current} / {pdfProgress.total}
             </strong>
           </span>
-          <div className="w-40 h-1.5 rounded-full bg-[#DBEAFE] overflow-hidden">
+          <div className="w-40 h-1.5 rounded-full bg-[#CCFBF1] overflow-hidden">
             <div
-              className="h-full bg-[#1D4ED8] transition-all duration-150"
+              className="h-full bg-[#0D9488] transition-all duration-150"
               style={{
                 width: `${Math.round((pdfProgress.current / Math.max(1, pdfProgress.total)) * 100)}%`,
               }}
@@ -469,7 +475,20 @@ export default function App() {
       )}
 
       {/* Primary content workspace */}
-      {activeTab === 'model' ? (
+      {activeTab === 'home' ? (
+        <DashboardHome
+          document={document}
+          selectedModel={selectedModel}
+          modelStatus={modelStatus}
+          suggestedQuestions={customSuggestedQuestions}
+          onNavigate={setActiveTab}
+          onQuickAsk={(q) => {
+            setActiveTab('assistant');
+            handleAsk(q);
+          }}
+          onTriggerUpload={() => fileInputRef.current?.click()}
+        />
+      ) : activeTab === 'model' ? (
         <ModelPanel
           models={LOCAL_MODELS}
           selectedModelId={selectedModelId}
@@ -551,6 +570,7 @@ export default function App() {
           </div>
         </main>
       )}
+      </div>
     </div>
   );
 }

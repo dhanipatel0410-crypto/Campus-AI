@@ -84,4 +84,4 @@ export interface DownloadProgressFile {
   status: string;
 }
 
-export type ActiveTab = 'assistant' | 'document' | 'evaluate' | 'universities' | 'model';
+export type ActiveTab = 'home' | 'assistant' | 'document' | 'evaluate' | 'universities' | 'model';
